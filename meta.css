@@ -1,0 +1,242 @@
+:root {
+  --blue: #1a1aff;
+  --ink: #0a0a0a;
+  --red: #e01b1b;
+  --font: "Helvetica Neue", Helvetica, Arial, sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: #fff;
+  color: var(--ink);
+  font-family: var(--font);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+  scroll-behavior: smooth;
+}
+
+.stage {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  overflow: hidden;
+  background: #fff;
+}
+
+#introStage {
+  position: absolute;
+  inset: 0;
+  background: #fff;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: opacity .3s ease, visibility .3s ease;
+}
+
+#introStage.hidden {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+#starCanvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.site-header {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  padding: 26px 5.8vw 0;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  z-index: 45;
+  transform: translateY(-110%);
+  transition: transform .55s cubic-bezier(.22,1.35,.36,1);
+  background: #fff;
+}
+
+.site-header.visible {
+  transform: translateY(0);
+}
+
+.logo {
+  font-size: clamp(15px, 1.35vw, 19px);
+  font-weight: 700;
+  letter-spacing: .01em;
+  color: transparent;
+  -webkit-text-stroke: 1px var(--blue);
+  text-decoration: none;
+  cursor: pointer;
+  display: inline-block;
+  user-select: none;
+  transition: color .25s ease;
+}
+
+.logo:hover { color: var(--blue); }
+
+.nav {
+  display: flex;
+  gap: clamp(22px, 4.3vw, 62px);
+  align-items: center;
+}
+
+.nav a {
+  color: var(--blue);
+  text-decoration: none;
+  font-size: clamp(14px, 1.3vw, 18px);
+  font-weight: 700;
+  letter-spacing: -.01em;
+  cursor: pointer;
+  position: relative;
+  padding-bottom: 2px;
+}
+
+.nav a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 0;
+  height: 2px;
+  background: var(--blue);
+  transition: width .25s ease;
+}
+
+.nav a:hover::after { width: 100%; }
+
+.pull-cord {
+  position: absolute;
+  top: 0;
+  right: 7vw;
+  z-index: 40;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  touch-action: none;
+  user-select: none;
+  pointer-events: none;
+}
+
+.pull-cord .cord-rope {
+  width: 3px;
+  height: 60px;
+  background: var(--red);
+  border-radius: 2px;
+  transform-origin: top center;
+  will-change: height;
+}
+
+.pull-cord .cord-handle {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--red);
+  margin-top: -2px;
+  box-shadow: 0 0 0 4px rgba(224,27,27,.15);
+  cursor: grab;
+  will-change: transform;
+  pointer-events: auto;
+}
+
+.pull-cord .cord-handle:active { cursor: grabbing; }
+
+.stage-two {
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+  background: #fff;
+  overflow: hidden;
+}
+
+.hero {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+.hero-stage {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.hero-word {
+  position: absolute;
+  color: var(--ink);
+  font-weight: 800;
+  text-transform: uppercase;
+  line-height: .9;
+  letter-spacing: -.035em;
+  white-space: nowrap;
+  user-select: none;
+  transform-origin: center center;
+  will-change: transform;
+  font-size: 50px;
+}
+
+.hero-word.blue { color: var(--blue); }
+
+.hero-word.hidden-until-burst {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.marquee {
+  position: relative;
+  width: 100%;
+  background: var(--blue);
+  color: #fff;
+  overflow: hidden;
+  white-space: nowrap;
+  padding: 18px 0;
+  font-family: var(--font);
+  font-weight: 900;
+  font-size: 28px;
+  text-transform: uppercase;
+}
+
+.marquee .track {
+  display: inline-flex;
+  animation: marquee-scroll 20s linear infinite;
+}
+
+.marquee .group {
+  display: inline-flex;
+  flex-shrink: 0;
+}
+
+.marquee .group span { padding-right: 28px; }
+
+.marquee .group span::after {
+  content: "·";
+  margin-left: 28px;
+}
+
+.marquee:hover .track { animation-play-state: paused; }
+
+@keyframes marquee-scroll {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+.stage-two-content {
+  padding: 80px 5.8vw;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee .track { animation: none; }
+}

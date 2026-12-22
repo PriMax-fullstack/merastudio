@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>meraform.studio — прототип</title>
+<link rel="stylesheet" href="meta.css">
+</head>
+<body>
+
+<section class="stage" id="stageSection">
+  <header class="site-header" id="siteHeader">
+    <a class="logo" href="#">meraform.studio</a>
+    <nav class="nav">
+      <a href="#works">работы</a>
+      <a href="#about">о студии</a>
+      <a href="#contacts">контакты</a>
+    </nav>
+  </header>
+
+  <div class="pull-cord" id="pullCord">
+    <div class="cord-rope" id="cordRope"></div>
+    <div class="cord-handle" id="cordHandle"></div>
+  </div>
+
+  <div id="introStage">
+    <canvas id="starCanvas"></canvas>
+  </div>
+
+  <div class="hero" id="heroSection">
+    <div class="hero-stage" id="heroStage">
+      <div class="hero-word w-comm hidden-until-burst">комьюнити</div>
+      <div class="hero-word w-creative hidden-until-burst">креативность</div>
+      <div class="hero-word w-creation hidden-until-burst">создание</div>
+      <div class="hero-word w-work hidden-until-burst">работа</div>
+      <div class="hero-word w-prog hidden-until-burst">программирование</div>
+      <div class="hero-word w-we blue hidden-until-burst">мы</div>
+      <div class="hero-word w-design hidden-until-burst">дизайн</div>
+      <div class="hero-word w-brand hidden-until-burst">брендбуки</div>
+      <div class="hero-word w-new hidden-until-burst">новое</div>
+    </div>
+  </div>
+</section>
+
+<section class="stage-two" id="works">
+  <div class="marquee" aria-label="Направления студии">
+    <div class="track">
+      <div class="group">
+        <span>Бренд</span><span>Сайт</span><span>Интерфейс</span><span>Пространство</span><span>Визуализация</span>
+      </div>
+      <div class="group" aria-hidden="true">
+        <span>Бренд</span><span>Сайт</span><span>Интерфейс</span><span>Пространство</span><span>Визуализация</span>
+      </div>
+    </div>
+  </div>
+  <div class="stage-two-content">
+    <h2>работы</h2>
+    <p>тут будет что-то другое</p>
+  </div>
+</section>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/matter-js/0.19.0/matter.min.js"></script>
+<script src="script-meta.js"></script>
+
+</body>
+</html>
