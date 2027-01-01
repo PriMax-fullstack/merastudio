@@ -8,9 +8,19 @@
 </head>
 <body>
 
+<div class="page-curtain" id="pageCurtain" aria-hidden="true">
+  <div class="curtain-panel"></div>
+  <div class="curtain-panel"></div>
+  <div class="curtain-panel"></div>
+  <div class="curtain-panel"></div>
+  <div class="curtain-panel"></div>
+</div>
+
 <section class="stage" id="stageSection">
   <header class="site-header" id="siteHeader">
-    <a class="logo" href="#">meraform.studio</a>
+    <a class="logo" href="#">
+      <img src="img/mera_logo.png" alt="logo" height="58px" width="auto">
+    </a>
     <nav class="nav">
       <a href="#works">работы</a>
       <a href="#about">о студии</a>
@@ -38,12 +48,16 @@
       <div class="hero-word w-design hidden-until-burst">дизайн</div>
       <div class="hero-word w-brand hidden-until-burst">брендбуки</div>
       <div class="hero-word w-new hidden-until-burst">новое</div>
+
+      <div class="wall wall-left"   data-wall="left"></div>
+      <div class="wall wall-right"  data-wall="right"></div>
+      <div class="wall wall-bottom" data-wall="bottom"></div>
     </div>
   </div>
 </section>
 
 <section class="stage-two" id="works">
-  <div class="marquee" aria-label="Направления студии">
+  <div class="marquee" id="marquee" aria-label="Направления студии">
     <div class="track">
       <div class="group">
         <span>Бренд</span><span>Сайт</span><span>Интерфейс</span><span>Пространство</span><span>Визуализация</span>
@@ -53,6 +67,7 @@
       </div>
     </div>
   </div>
+
   <div class="stage-two-content">
     <h2>работы</h2>
     <p>тут будет что-то другое</p>

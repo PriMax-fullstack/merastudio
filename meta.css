@@ -7,8 +7,6 @@
 
 * { box-sizing: border-box; }
 
-
-
 html, body {
   margin: 0;
   padding: 0;
@@ -20,12 +18,23 @@ html, body {
   scroll-behavior: smooth;
 }
 
+
+
+.logo img{
+  border: solid 2px var(--blue);
+  border-radius: 50%;
+
+}
+
+
+
 .stage {
   position: relative;
   width: 100%;
   height: 100vh;
   overflow: hidden;
   background: #fff;
+  
 }
 
 #introStage {
@@ -58,14 +67,18 @@ html, body {
   top: 0;
   left: 0;
   width: 100%;
-  padding: 26px 5.8vw 0;
+  padding: 15px 4.8vw 15px;
   display: grid;
   grid-template-columns: 1fr auto;
   align-items: center;
+  justify-content: center;
   z-index: 45;
   transform: translateY(-110%);
   transition: transform .55s cubic-bezier(.22,1.35,.36,1);
   background: #fff;
+  -webkit-box-shadow: 0px 20px 40px -10px rgba(34, 60, 80, 0.25);
+  -moz-box-shadow: 0px 20px 40px -10px rgba(34, 60, 80, 0.25);
+  box-shadow: 0px 20px 40px -10px rgba(34, 60, 80, 0.25);
 }
 
 .site-header.visible {
@@ -104,19 +117,6 @@ html, body {
   padding-bottom: 2px;
 }
 
-.nav a::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  bottom: 0;
-  width: 0;
-  height: 2px;
-  background: var(--blue);
-  transition: width .25s ease;
-}
-
-.nav a:hover::after { width: 100%; }
-
 .pull-cord {
   position: absolute;
   top: 0;
@@ -132,12 +132,14 @@ html, body {
 
 .pull-cord .cord-rope {
   width: 3px;
-  height: 60px;
+  height: 50px;
   background: var(--red);
   border-radius: 2px;
   transform-origin: top center;
   will-change: height;
 }
+
+.pull-cord .cord-rope::after{height: 80px;}
 
 .pull-cord .cord-handle {
   width: 16px;
@@ -151,7 +153,7 @@ html, body {
   pointer-events: auto;
 }
 
-.pull-cord .cord-handle:active { cursor: grabbing; }
+.pull-cord .cord-handle:active { cursor: grabbing;  }
 
 .stage-two {
   position: relative;
@@ -185,7 +187,7 @@ html, body {
   user-select: none;
   transform-origin: center center;
   will-change: transform;
-  font-size: 50px;
+  font-size: var(--hero-fs, 62.2px);
 }
 
 .hero-word.blue { color: var(--blue); }
@@ -195,6 +197,54 @@ html, body {
   pointer-events: none;
 }
 
+/* ---- стенки hero-stage ---- */
+.hero-stage .wall {
+  position: absolute;
+  pointer-events: none;
+  visibility: hidden;
+}
+
+.hero-stage .wall-left {
+  left: 0;
+  top: 0;
+  width: 8px;
+  height: 100%;
+}
+
+.hero-stage .wall-right {
+  right: 0;
+  top: 0;
+  width: 8px;
+  height: 100%;
+}
+
+.hero-stage .wall-bottom {
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 5px;
+}
+
+/* ===== ЗАНАВЕС ПЕРЕХОДА ===== */
+.page-curtain {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  pointer-events: none;
+  display: flex;
+  flex-direction: column;
+  transform: translateY(-100%);
+  transition: transform .7s cubic-bezier(.76,0,.24,1);
+}
+.page-curtain.active { transform: translateY(0); }
+.page-curtain.done   { transform: translateY(100%); }
+
+.page-curtain .curtain-panel {
+  flex: 1;
+  background: var(--blue);
+}
+
+/* ===== ЛЕНТА (один ряд) ===== */
 .marquee {
   position: relative;
   width: 100%;
@@ -226,8 +276,6 @@ html, body {
   margin-left: 28px;
 }
 
-.marquee:hover .track { animation-play-state: paused; }
-
 @keyframes marquee-scroll {
   from { transform: translateX(0); }
   to { transform: translateX(-50%); }
@@ -239,4 +287,5 @@ html, body {
 
 @media (prefers-reduced-motion: reduce) {
   .marquee .track { animation: none; }
+  .page-curtain { transition: none; }
 }
